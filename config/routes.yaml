@@ -1,12 +1,23 @@
-#home:
-#  path: /
-#  defaults: { _controller: 'AppBundle\Controller\DefaultController::indexAction' }
-#  methods:  GET
-#
-
 setupcheck:
     path: /api/setup-check
     controller: App\Controller\DefaultController::setupCheck
+
+exchange_rates_current:
+    path: /api/exchange-rates/current
+    controller: App\Controller\ExchangeRateController::getCurrentRates
+    methods: [GET]
+
+exchange_rates_historical:
+    path: /api/exchange-rates/historical/{currency}
+    controller: App\Controller\ExchangeRateController::getHistoricalRates
+    methods: [GET]
+    requirements:
+        currency: '[A-Z]{3}'
+
+exchange_rates_currencies:
+    path: /api/exchange-rates/currencies
+    controller: App\Controller\ExchangeRateController::getSupportedCurrencies
+    methods: [GET]
 
 index:
     path: /{wildcard}
@@ -15,5 +26,4 @@ index:
     }
     requirements:
         wildcard: .*
-    # controller: App\Controller\DefaultController::index
 

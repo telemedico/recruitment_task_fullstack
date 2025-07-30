@@ -1,3 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+
 body {
-    background-color: lightgray;
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: none;
+    margin-bottom: 20px;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+}
+
+.btn {
+    border-radius: 6px;
+}
+
+.alert {
+    border-radius: 8px;
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+.currency-code {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.rate-value {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+.rate-positive {
+    color: #28a745;
+}
+
+.rate-negative {
+    color: #dc3545;
+}
+
+.rate-neutral {
+    color: #6c757d;
+}
+
+.historical-table {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 4px;
 }

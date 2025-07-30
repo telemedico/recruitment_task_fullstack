@@ -1,4 +1,4 @@
-FROM php:7.2-apache
+FROM php:8.1-apache
 
 WORKDIR /var/www/html
 
@@ -14,7 +14,7 @@ COPY . .
 
 USER root
 
-RUN npm install
+RUN npm install --legacy-peer-deps
 
 RUN composer install
 
