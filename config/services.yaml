@@ -28,3 +28,78 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+    
+    # HTTP Client configuration
+    GuzzleHttp\Client:
+        autowire: true
+
+
+    # Domain Services
+    App\Domain\Service\RateCalculatorInterface:
+        class: App\Infrastructure\Service\ExchangeRateCalculator
+
+    App\Domain\Repository\CurrencyRepositoryInterface:
+        class: App\Infrastructure\Repository\NbpCurrencyRepository
+
+    App\Domain\Service\CurrencyServiceInterface:
+        class: App\Application\CurrencyService
+
+    # Infrastructure Services
+    App\Infrastructure\Client\NbpApiClient:
+        arguments:
+            $httpClient: '@GuzzleHttp\Client'
+
+    App\Infrastructure\Repository\NbpCurrencyRepository:
+        arguments:
+            $nbpClient: '@App\Infrastructure\Client\NbpApiClient'
+            $rateCalculator: '@App\Domain\Service\RateCalculatorInterface'
+            $cache: '@cache.system'
+            $currencyCodeFactory: '@App\Domain\Factory\CurrencyCodeFactoryInterface'
+
+    # Application Services
+    App\Application\CurrencyService:
+        arguments:
+            $currencyRepository: '@App\Domain\Repository\CurrencyRepositoryInterface'
+
+    # Currency Definitions
+    App\Domain\ValueObject\Currency\Euro:
+        autowire: true
+
+    App\Domain\ValueObject\Currency\Usd:
+        autowire: true
+
+    App\Domain\ValueObject\Currency\Czk:
+        autowire: true
+
+    App\Domain\ValueObject\Currency\Idr:
+        autowire: true
+
+    App\Domain\ValueObject\Currency\Brl:
+        autowire: true
+
+    # Currency Factory
+    App\Domain\Factory\CurrencyCodeFactory:
+        arguments:
+            $supportedCurrencies:
+                - '@App\Domain\ValueObject\Currency\Euro'
+                - '@App\Domain\ValueObject\Currency\Usd'
+                - '@App\Domain\ValueObject\Currency\Czk'
+                - '@App\Domain\ValueObject\Currency\Idr'
+                - '@App\Domain\ValueObject\Currency\Brl'
+
+    # Domain Services Interface Bindings
+    App\Domain\Factory\CurrencyCodeFactoryInterface:
+        alias: App\Domain\Factory\CurrencyCodeFactory
+
+    # Validators
+    App\Application\CurrencyRequestValidator:
+        arguments:
+            $currencyCodeFactory: '@App\Domain\Factory\CurrencyCodeFactoryInterface'
+
+    # Controllers
+    App\Controller\CurrencyController:
+        arguments:
+            $currencyService: '@App\Application\CurrencyService'
+            $validator: '@App\Application\CurrencyRequestValidator'
+            $logger: '@logger'
+        tags: ['controller.service_arguments']

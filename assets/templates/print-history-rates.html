@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Historia kursów {{currency}} - {{selectedDate}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+        th { background-color: #f0f0f0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Historia kursów {{currency}} ({{currencyCode}})</h2>
+    <p>Data wydruku: {{timestamp}}</p>
+    <p>Ostatnie 14 dni przed: {{selectedDate}}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Kurs NBP</th>
+                <th>Kurs kupna</th>
+                <th>Kurs sprzedaży</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{rates}}
+        </tbody>
+    </table>
+</body>
+</html>
