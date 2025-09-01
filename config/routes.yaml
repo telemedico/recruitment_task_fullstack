@@ -8,6 +8,21 @@ setupcheck:
     path: /api/setup-check
     controller: App\Controller\DefaultController::setupCheck
 
+currencies_current:
+    path: /api/currencies/current
+    controller: App\Controller\CurrencyController::getCurrentRates
+    methods: [GET]
+
+currencies_historical:
+    path: /api/currencies/history
+    controller: App\Controller\CurrencyController::getHistoricalRates
+    methods: [GET]
+
+currencies_supported:
+    path: /api/currencies/supported
+    controller: App\Controller\CurrencyController::getSupportedCurrencies
+    methods: [GET]
+
 index:
     path: /{wildcard}
     defaults: {
