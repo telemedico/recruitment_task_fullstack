@@ -1,14 +1,17 @@
-FROM php:7.2-apache
+FROM php:8.2-apache-bookworm
 
 WORKDIR /var/www/html
 
-RUN apt-get update -y && apt-get upgrade -y
-RUN apt-get install -y git curl zip libzip-dev
+RUN apt-get update -y \
+ && apt-get install -y --no-install-recommends git curl zip unzip libzip-dev ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
 
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
 
-RUN curl -sL https://deb.nodesource.com/setup_16.x | bash -
-RUN apt-get install -y nodejs
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+ && apt-get update -y \
+ && apt-get install -y --no-install-recommends nodejs \
+ && rm -rf /var/lib/apt/lists/*
 
 COPY . .
 

@@ -4,6 +4,15 @@
 #  methods:  GET
 #
 
+
+rates:
+    path: /api/rates
+    controller: App\Controller\RateController::rates
+
+history:
+    path: /api/history/{code}
+    controller: App\Controller\RateController::history
+    
 setupcheck:
     path: /api/setup-check
     controller: App\Controller\DefaultController::setupCheck
@@ -16,4 +25,3 @@ index:
     requirements:
         wildcard: .*
     # controller: App\Controller\DefaultController::index
-
