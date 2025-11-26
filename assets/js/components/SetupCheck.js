@@ -1,5 +1,3 @@
-// ./assets/js/components/Users.js
-
 import React, {Component} from 'react';
 import axios from 'axios';
 
@@ -18,7 +16,6 @@ class SetupCheck extends Component {
     }
 
     checkApiSetup() {
-        //const baseUrl = this.getBaseUrl();
         const baseUrl = 'http://telemedi-zadanie.localhost';
         axios.get(baseUrl + `/api/setup-check?testParam=1`).then(response => {
             let responseIsOK = response.data && response.data.testParam === 1
