@@ -9,8 +9,6 @@ class SetupCheckTest extends WebTestCase
     public function testConnectivity(): void
     {
         $client = static::createClient();
-
-        // test e.g. the profile page
         $client->request('GET', '/api/setup-check');
         $this->assertResponseIsSuccessful();
         $response = $client->getResponse();
